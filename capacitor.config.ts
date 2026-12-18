@@ -5,7 +5,8 @@ const config: CapacitorConfig = {
   appName: 'SmartTask',
   webDir: 'dist',
   server: {
-    androidScheme: 'http',
+    url: 'https://to-do-so-ai-task-management.vercel.app',
+    androidScheme: 'https',
     cleartext: true,
   },
   android: {
