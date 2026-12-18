@@ -1,0 +1,1 @@
+{"root":["./vite.config.ts","./server/index.ts","./server/store.ts","./server/routes/ai.ts","./server/routes/auth.ts","./server/routes/categories.ts","./server/routes/notifications.ts","./server/routes/tasks.ts"],"version":"5.9.3"}
