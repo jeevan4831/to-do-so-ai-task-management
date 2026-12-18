@@ -1,3 +1,5 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import express from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
@@ -34,6 +36,24 @@ app.use('/api/tasks', tasksRouter);
 app.use('/api/categories', categoriesRouter);
 app.use('/api/ai', aiRouter);
 app.use('/api/notifications', notificationsRouter);
+
+app.get('/api/download-apk', (_req, res) => {
+  const apkPath = path.resolve(
+    process.cwd(),
+    'android',
+    'app',
+    'build',
+    'outputs',
+    'apk',
+    'debug',
+    'app-debug.apk'
+  );
+  if (!fs.existsSync(apkPath)) {
+    res.status(404).json({ error: 'Android APK not found. Run npm run android:build first.' });
+    return;
+  }
+  res.download(apkPath, 'SmartTask.apk');
+});
 
 app.listen(port, '0.0.0.0', () => {
   console.log(`[SmartTask API] Server listening on http://localhost:${port}`);
